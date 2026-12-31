@@ -35,7 +35,7 @@ jobs:
           python -m venv venv
           echo "python=$PWD/venv/bin/python3" >> $GITHUB_OUTPUT
       - name: Install Python's "build" package
-        run: ${{ steps.venv.outputs.python }} -m pip install build twine packaging>=24.2
+        run: ${{ steps.venv.outputs.python }} -m pip install build 'twine>=6.1.0' 'packaging>=24.2'
       - name: Build binary wheel and source tarball
         run: ${{ steps.venv.outputs.python }} -m build --sdist --wheel --outdir dist/
       - name: Test Long Description
